@@ -3,28 +3,57 @@
 {% block content %}
 <main id="main-content" class="page-shell travel-page">
     <header class="page-intro" data-reveal>
-        <p class="page-kicker">The travel desk &middot; Getting there</p>
         <h1 class="page-title">Travel &amp; Stay</h1>
     </header>
 
+    <aside class="travel-collage" aria-label="Transportation advisory" data-reveal>
+        <img class="travel-collage__photo travel-collage__photo--left" src="/assets/story/3.jpg" alt="" loading="lazy">
+        <img class="travel-collage__photo travel-collage__photo--right" src="/assets/story/2.jpg" alt="" loading="lazy">
+        <img class="travel-collage__photo travel-collage__photo--center" src="/assets/story/1.jpg" alt="" loading="lazy">
+        <div class="travel-advisory">
+        <h2>Transportation provided</h2>
+        <p>Please do not plan to drive a rental car to the venue. The road is difficult to navigate, and directions in Google Maps and Waze are not always reliable. Transportation to and from the venue will be provided, with pickup locations near the recommended hotels.</p>
+        </div>
+    </aside>
+
     <section class="travel-grid" aria-label="Recommended places to stay">
         <article class="travel-card travel-card--featured" data-reveal>
-            <span class="travel-card__number">Florence &middot; Recommended stay</span>
-            <h2>Grand Hotel Cavour</h2>
-            <p>Via del Proconsolo 3<br>50122 Firenze, Italy</p>
-            <p>Book directly with code <strong>WEDDINGTWO</strong> for approximately 10% off flexible rates with breakfast included. Guests book and pay individually, and rooms are subject to availability.</p>
-            <p>We recommend booking early. Please check the hotel's website for current rates and booking conditions.</p>
-            <div class="travel-card__links">
-                <a class="editorial-link" href="https://www.hotelcavour.com/" target="_blank" rel="noopener">Website</a>
-                <a class="editorial-link" href="https://maps.google.com/?q=Grand+Hotel+Cavour+Via+del+Proconsolo+3+Firenze" target="_blank" rel="noopener">Maps</a>
+            <div class="hotel-postcard">
+                <img class="hotel-postcard__paper" src="/assets/travel/reference-postcard.png" alt="">
+                <div class="hotel-postcard__heading">
+                    <span>Florence &middot; Recommended stay</span>
+                    <h2>Grand Hotel Cavour</h2>
+                    <p>Via del Proconsolo 3<br>50122 Firenze, Italy</p>
+                </div>
+                <p class="hotel-postcard__message">A place to stay<br>in Florence</p>
+                <div class="hotel-postcard__palette" role="img" aria-label="Color palette: ivory, brown, and sage">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <img class="hotel-postcard__stamp" src="/assets/travel/reference-stamp.png" alt="">
+                <img class="hotel-postcard__photo hotel-postcard__photo--left" src="/assets/story/3.jpg" alt="" loading="lazy">
+                <img class="hotel-postcard__photo hotel-postcard__photo--right" src="/assets/story/4.jpg" alt="" loading="lazy">
+                <img class="hotel-postcard__playing-card" src="/assets/travel/reference-playing-card.png" alt="">
+            </div>
+            <div class="travel-card__details">
+                <div class="travel-card__address">
+                    <span class="travel-card__label">Our recommended stay</span>
+                    <h3>Grand Hotel Cavour</h3>
+                    <p>Via del Proconsolo 3<br>50122 Firenze, Italy</p>
+                    <div class="travel-card__links">
+                        <a class="editorial-link" href="https://www.hotelcavour.com/" target="_blank" rel="noopener">Hotel website</a>
+                        <a class="editorial-link" href="https://maps.google.com/?q=Grand+Hotel+Cavour+Via+del+Proconsolo+3+Firenze" target="_blank" rel="noopener">Directions</a>
+                    </div>
+                </div>
+                <div class="travel-card__booking">
+                    <span class="travel-card__label">Booking details</span>
+                    <p>Book directly with code <strong>WEDDINGTWO</strong> for approximately 10% off flexible rates with breakfast included. Guests book and pay individually, and rooms are subject to availability.</p>
+                    <p>We recommend booking early. Please check the hotel's website for current rates and booking conditions.</p>
+                </div>
             </div>
         </article>
     </section>
-
-    <aside class="travel-advisory" aria-label="Transportation advisory" data-reveal>
-        <h2>Transportation provided</h2>
-        <p>Please do not plan to drive a rental car to the venue. The road is difficult to navigate, and directions in Google Maps and Waze are not always reliable. Transportation to and from the venue will be provided, with pickup locations near the recommended hotels.</p>
-    </aside>
 
     <section class="travel-notes" aria-label="Travel information" data-reveal>
         <article class="travel-note">

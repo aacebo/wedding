@@ -62,7 +62,7 @@ mod tests {
         assert!(response.status().is_success());
         let body = String::from_utf8(test::read_body(response).await.to_vec()).unwrap();
         for text in [
-            "Our Love Story",
+            "Our Story",
             "one wine-fueled text",
             "The next morning, Nancy asked again.",
             "And Alex said yes.",
@@ -88,13 +88,13 @@ mod tests {
         assert_eq!(timeline.matches("datetime=\"2021\"").count(), 3);
         let mut remaining = timeline;
         for milestone in [
-            "A beer garden in Bushwick.",
-            "Next stop: Italy.",
-            "One more question in Rome.",
+            "The First Date",
+            "The Second Date",
+            "Making It Official",
             "datetime=\"2026\"",
-            "A very easy yes in St. Lucia.",
+            "The Proposal",
             "datetime=\"2027-06-19\"",
-            "Back to Italy, together.",
+            "The Wedding",
         ] {
             remaining = remaining
                 .split_once(milestone)
@@ -102,6 +102,8 @@ mod tests {
                 .1;
         }
         assert!(!timeline.contains("2024"));
+        assert!(!timeline.contains("A beer garden in Bushwick.</h3>"));
+        assert!(!timeline.contains("Next stop: Italy.</h3>"));
         assert!(timeline.contains("before heading back to New York City"));
         assert!(timeline.contains("Cinque Terre"));
         assert!(body.contains("class=\"story-gallery\""));

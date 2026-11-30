@@ -3,109 +3,23 @@
 {% block body_class %}home-page{% endblock %}
 
 {% block content %}
-<main id="main-content" class="home-collage"
-      x-data="{
-          state: 'closed',
-          reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-          init() {
-              if (this.reduced) {
-                  this.state = 'open';
-                  return;
-              }
-              requestAnimationFrame(() => requestAnimationFrame(() => this.state = 'opening'));
-          },
-          openEnvelope() {
-              if (this.state !== 'closed') return;
-              if (this.reduced) { this.state = 'open'; return; }
-              this.state = 'opening';
-          },
-          closeEnvelope() {
-              if (this.state !== 'open') return;
-              if (this.reduced) { this.state = 'closed'; return; }
-              this.state = 'closing';
-          },
-          finishEnvelopeAnimation(event) {
-              if (event.animationName === 'invitation-rise' && this.state === 'opening') {
-                  this.state = 'open';
-              }
-              if (event.animationName === 'envelope-flap-close' && this.state === 'closing') {
-                  this.state = 'closed';
-              }
-          }
-      }"
-      @animationend="finishEnvelopeAnimation($event)"
-      :class="{
-          'is-envelope-opening': state === 'opening',
-          'is-envelope-open': state === 'open',
-          'is-envelope-closing': state === 'closing'
-      }">
+<main id="main-content" class="home-collage">
     <div class="home-collage__backdrop" aria-hidden="true"></div>
 
     <div class="home-stage">
-        <figure class="photo-strip" data-reveal>
-            <div class="photo-strip__image-frame">
-                <img src="/assets/welcome/photo-booth-strip.webp" alt="A photo-booth strip of Nancy and Alexander laughing together">
-            </div>
-            <figcaption>Photo booth &middot; frame 01</figcaption>
-        </figure>
+        <div class="welcome-envelope" aria-hidden="true"></div>
 
-        <section class="mail-scene" aria-label="Interactive save-the-date">
-            <div class="mail-scene__envelope">
-                <button class="envelope-opener" type="button" @click="openEnvelope()"
-                        :aria-disabled="(state !== 'closed').toString()"
-                        :aria-expanded="(state !== 'closed').toString()" aria-controls="save-the-date-card">
-                    <span class="visually-hidden">Open the envelope</span>
-                </button>
-
-                <div class="envelope-object" aria-hidden="true">
-                    <span class="envelope-back"></span>
-                    <span class="envelope-liner"></span>
-                    <span class="envelope-flap">
-                        <span class="envelope-flap__face envelope-flap__face--front">
-                            <span class="envelope-seal">N + A</span>
-                        </span>
-                        <span class="envelope-flap__face envelope-flap__face--inside"></span>
-                    </span>
-                    <span class="envelope-pocket"></span>
-                    <span class="envelope-hint">Click to open</span>
-                </div>
-
-                <div id="save-the-date-card" class="save-the-date-card" :aria-hidden="(state !== 'open').toString()">
-                    <button class="save-the-date-card__button" type="button" data-invite-zoom
-                            :tabindex="state === 'open' ? 0 : -1" aria-label="Enlarge save-the-date">
-                        <span class="save-the-date-card__print">
-                            <span class="save-the-date-card__copy">
-                                <span class="save-the-date-card__eyebrow">Save the date</span>
-                                <span class="save-the-date-card__names">Nancy<br>&amp; Alexander</span>
-                                <span class="save-the-date-card__date">Saturday · June 19 · 2027</span>
-                                <span class="save-the-date-card__venue">Villa di Striano<br>Florence, Italy</span>
-                            </span>
-                            <span class="save-the-date-card__photo" aria-hidden="true"></span>
-                        </span>
-                    </button>
-                </div>
-
-                <button class="envelope-close" type="button" x-cloak x-show="state === 'open'" @click="closeEnvelope()">
-                    Close envelope
-                </button>
-            </div>
+        <section class="welcome-card" aria-label="Save the date">
+            <h1 class="welcome-card__names"><span>Nancy</span><span>+</span><span>Alexander</span></h1>
+            <img class="welcome-card__illustration" src="/assets/welcome/wedding-table.svg" alt="">
+            <p class="welcome-card__details">June 19, 2027<br>Villa di Striano &middot; Tuscany, Italy</p>
         </section>
 
+        <figure class="photo-strip" role="img" aria-label="Three photos of Nancy and Alexander laughing together">
+            <span class="photo-strip__frame"></span>
+            <span class="photo-strip__frame"></span>
+            <span class="photo-strip__frame"></span>
+        </figure>
     </div>
-
-    <dialog class="invite-dialog" data-invite-dialog aria-label="Enlarged save-the-date">
-        <div class="invite-dialog__paper">
-            <button class="invite-dialog__close" type="button" data-invite-close aria-label="Close enlarged save-the-date">Close</button>
-            <div class="save-the-date-card__print">
-                <div class="save-the-date-card__copy">
-                    <span class="save-the-date-card__eyebrow">Save the date</span>
-                    <span class="save-the-date-card__names">Nancy<br>&amp; Alexander</span>
-                    <span class="save-the-date-card__date">Saturday · June 19 · 2027</span>
-                    <span class="save-the-date-card__venue">Villa di Striano<br>Florence, Italy</span>
-                </div>
-                <span class="save-the-date-card__photo" aria-hidden="true"></span>
-            </div>
-        </div>
-    </dialog>
 </main>
 {% endblock %}

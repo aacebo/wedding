@@ -3,9 +3,7 @@
 {% block content %}
 <main id="main-content" class="page-shell rsvp-page">
     <header class="page-intro">
-        <p class="page-kicker">A seat at our table</p>
         <h1 class="page-title">RSVP</h1>
-        <p class="page-deck">We would love to celebrate with you. Please submit one RSVP for each person, including your plus-one.</p>
     </header>
 
     {% if confirmation %}
@@ -15,7 +13,20 @@
         <p>Need to make a change? <a class="editorial-link" href="/contact">Contact us</a>.</p>
     </section>
     {% else %}
-    <form class="rsvp-card rsvp-form" method="post" action="/rsvp">
+    {% if errors.is_empty() %}
+    <section class="rsvp-collage" aria-label="RSVP invitation">
+        <div class="rsvp-collage__envelope" aria-hidden="true">
+            <img src="/assets/paper/reference-rsvp-envelope.png" alt="">
+        </div>
+        <p class="rsvp-collage__heading"><span>19.06.27</span>Forever &amp; Always</p>
+        <a class="rsvp-collage__check" href="#rsvp-form">
+            <span>RSVP here</span>
+        </a>
+        <img class="rsvp-collage__photo" src="/assets/story/2.jpg" alt="Nancy and Alexander" loading="lazy">
+        <p class="rsvp-collage__initials" aria-hidden="true">N + A</p>
+    </section>
+    {% endif %}
+    <form id="rsvp-form" class="rsvp-card rsvp-form" method="post" action="/rsvp">
         <input type="hidden" name="submission_id" value="{{ form.submission_id }}">
         {% if !errors.is_empty() %}
         <div class="rsvp-error-summary" role="alert" tabindex="-1">

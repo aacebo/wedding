@@ -1,5 +1,9 @@
 use actix_files::Files;
-use actix_web::{App, HttpServer, middleware::NormalizePath, web};
+use actix_web::{
+    App, HttpServer,
+    middleware::{DefaultHeaders, NormalizePath},
+    web,
+};
 
 mod config;
 mod notion;
@@ -67,6 +71,12 @@ async fn main() -> std::io::Result<()> {
         App::new()
             .app_data(notion.clone())
             .app_data(notion_progress_webhook_secret.clone())
+            .wrap(
+                DefaultHeaders::new()
+                    .add(("Cache-Control", "no-store, no-cache, must-revalidate"))
+                    .add(("Pragma", "no-cache"))
+                    .add(("Expires", "0")),
+            )
             .wrap(NormalizePath::trim())
             .configure(configure_routes)
     })
